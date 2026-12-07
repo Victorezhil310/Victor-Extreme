@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings — VICTOR EXTREME</title>
+<meta name="description" content="Settings for VICTOR EXTREME: theme, reduced motion, interface sounds, ad personalisation choice, and clear local data.">
+<meta name="theme-color" content="#070b14">
+<link rel="canonical" href="https://victorextreme.vercel.app/settings.html">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b14'/%3E%3Cpath d='M12 40l10-20 10 20L32 40l10-20 10 20' stroke='%23ff6a1a' stroke-width='5' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html">VICTOR<span>EXTREME</span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="settings.html">Settings</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+  <div class="container">
+    <div class="page-head">
+      <h1>Settings</h1>
+      <p class="updated">Your choices are saved in this browser only.</p>
+    </div>
+
+    <form id="settings-form" style="max-width: 680px; display: grid; gap: 14px;">
+
+      <div class="field">
+        <label for="theme">Appearance</label>
+        <select id="theme" name="theme">
+          <option value="dark">Dark (default)</option>
+          <option value="light">Light</option>
+        </select>
+      </div>
+
+      <div class="switch-row">
+        <div class="meta">
+          <strong>Reduce motion</strong>
+          <span>Turn off animations and transitions across the site.</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" name="reduceMotion" aria-label="Reduce motion">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="switch-row">
+        <div class="meta">
+          <strong>Interface sounds</strong>
+          <span>Play a short click when you press buttons.</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" name="uiSounds" aria-label="Interface sounds">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="switch-row">
+        <div class="meta">
+          <strong>Personalised ads</strong>
+          <span>Allow personalised advertising where the law requires your consent. Off by default.</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" name="analyticsOptIn" aria-label="Personalised ads consent">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="note">
+        <strong>In-game options.</strong> Sound, vibration and controls are configured inside the
+        game itself. These settings apply to this website and to your advertising consent choice.
+      </div>
+
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <button class="btn" type="submit">Save settings</button>
+        <button class="btn ghost" type="button" id="reset-prefs">Clear local data</button>
+      </div>
+    </form>
+
+    <div class="prose" style="margin-top:40px;">
+      <h2>About stored data</h2>
+      <p>
+        Clearing local data removes your theme, motion, sound and consent preferences from this
+        browser. It does not affect the game installed on your phone. For the game, see the
+        <a href="privacy.html">Privacy Policy</a>.
+      </p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html">VICTOR<span>EXTREME</span></a>
+        <p>High-speed coastal combat racing. Endless highway, live traffic, one top score.</p>
+      </div>
+      <div>
+        <h4>Game</h4>
+        <a href="index.html#gameplay">Gameplay</a>
+        <a href="about.html">About</a>
+        <a href="settings.html">Settings</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <a href="contact.html">Contact</a>
+        <a href="https://github.com/Victorezhil310/Victor-Extreme" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>&copy; <span id="year">2026</span> VICTOR EXTREME. All rights reserved.</span>
+      <span>Made for Android.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>

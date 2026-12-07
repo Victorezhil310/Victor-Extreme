@@ -1,0 +1,14 @@
+# Vercel deploys only the static website in /web.
+# The Unreal Engine project files below are excluded from uploads.
+Binaries/
+Build/
+Config/
+Content/
+DerivedDataCache/
+Intermediate/
+Media/
+Saved/
+*.uproject
+*.uprojectdirs
+README.md
+ASSET_LICENSES.csv
