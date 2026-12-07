@@ -6,6 +6,7 @@
 #include "TP_VehicleAdvUI.h"
 #include "CoastalCombatComponent.h"
 #include "CoastalCombatHUD.h"
+#include "VEHighway.h"
 #include "EnhancedInputSubsystems.h"
 #include "ChaosWheeledVehicleMovementComponent.h"
 #include "Blueprint/UserWidget.h"
@@ -31,6 +32,27 @@ void ATP_VehicleAdvPlayerController::BeginPlay()
 		}
 		bShowMouseCursor = false;
 	}
+
+	// Build the endless highway once the vehicle pawn has been spawned.
+	FTimerHandle HighwayTimer;
+	GetWorldTimerManager().SetTimer(HighwayTimer, this, &ATP_VehicleAdvPlayerController::SpawnHighway, 1.5f, false);
+}
+
+void ATP_VehicleAdvPlayerController::SpawnHighway()
+{
+	APawn* ControlledPawn = GetPawn();
+	if (!IsValid(ControlledPawn) || !GetWorld())
+	{
+		return;
+	}
+
+	// Never spawn a second highway if one already exists in the level.
+	if (UGameplayStatics::GetActorOfClass(GetWorld(), AVEHighway::StaticClass()))
+	{
+		return;
+	}
+
+	GetWorld()->SpawnActor<AVEHighway>(AVEHighway::StaticClass(), ControlledPawn->GetActorLocation(), FRotator::ZeroRotator);
 }
 
 void ATP_VehicleAdvPlayerController::SetupInputComponent()

@@ -100,4 +100,7 @@ protected:
 	void ActivateNitro();
 	void TogglePause();
 	void RestartRace();
+
+	/** Spawns the endless highway/traffic manager once the vehicle pawn is ready. */
+	void SpawnHighway();
 };
