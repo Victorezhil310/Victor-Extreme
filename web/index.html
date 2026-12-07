@@ -18,30 +18,72 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b14'/%3E%3Cpath d='M12 40l10-20 10 20L32 40l10-20 10 20' stroke='%23ff6a1a' stroke-width='5' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/game.css">
 </head>
 <body>
 
 <canvas id="game" aria-label="VICTOR EXTREME gameplay area"></canvas>
 
-<!-- in-run buttons -->
-<div class="topbuttons" id="topbuttons">
-  <button class="icon-btn" id="btn-sound" type="button" aria-label="Toggle sound">&#128266;</button>
-  <button class="icon-btn" id="btn-pause" type="button" aria-label="Pause">&#10074;&#10074;</button>
+<!-- ========= In-run HUD (matches reference image) ========= -->
+<div class="hud" id="hud" hidden>
+  <!-- top-left: pause + score + distance -->
+  <div class="hud-tl">
+    <button class="hud-btn pause" id="btn-pause" type="button" aria-label="Pause"><span></span><span></span></button>
+    <div class="pill score-pill">
+      <span class="pill-label">SCORE</span>
+      <span class="pill-val" id="hud-score">0</span>
+    </div>
+    <div class="pill dist-pill">
+      <span class="pill-label">DISTANCE</span>
+      <span class="pill-val" id="hud-dist">0 km</span>
+    </div>
+  </div>
+
+  <!-- top-right: coins + gems -->
+  <div class="hud-tr">
+    <div class="pill coin-pill">
+      <span class="coin-ico" aria-hidden="true"></span>
+      <span class="pill-val" id="hud-coins">0</span>
+    </div>
+    <div class="pill gem-pill">
+      <span class="gem-ico" aria-hidden="true"></span>
+      <span class="pill-val" id="hud-gems">0</span>
+    </div>
+  </div>
+
+  <!-- hull pips -->
+  <div class="hull" id="hud-hull"></div>
+
+  <!-- nitro bar -->
+  <div class="nitro-bar"><div id="hud-nitro"></div></div>
+
+  <!-- bottom-left: tilt icon + left/right -->
+  <div class="ctrls-l">
+    <button class="tilt-btn" id="btn-tilt" type="button" aria-label="Tilt steering">
+      <span class="tilt-phone"></span>
+      <span class="tilt-arr l">&#8634;</span>
+      <span class="tilt-arr r">&#8635;</span>
+    </button>
+    <div class="arrow-pad">
+      <button class="arr-btn" id="t-left" type="button" aria-label="Steer left">&#9664;</button>
+      <button class="arr-btn" id="t-right" type="button" aria-label="Steer right">&#9654;</button>
+    </div>
+  </div>
+
+  <!-- bottom-right: fire rocket + nitro bottle -->
+  <div class="ctrls-r">
+    <button class="act-btn fire" id="t-fire" type="button" aria-label="Fire cannons">
+      <span class="rocket"></span>
+      <span class="inf">&infin;</span>
+    </button>
+    <button class="act-btn nitro" id="t-nitro" type="button" aria-label="Nitro">
+      <span class="bottle"></span>
+    </button>
+  </div>
 </div>
 
-<!-- touch controls -->
-<div class="touch" id="touch">
-  <div class="tpad">
-    <button class="tbtn" id="t-left" type="button" aria-label="Steer left">&#9664;</button>
-    <button class="tbtn" id="t-right" type="button" aria-label="Steer right">&#9654;</button>
-  </div>
-  <div class="tpad">
-    <button class="tbtn nitro" id="t-nitro" type="button">NITRO</button>
-    <button class="tbtn fire" id="t-fire" type="button">FIRE</button>
-  </div>
-</div>
+<!-- ========= Overlay screens ========= -->
 
 <!-- START -->
 <div class="overlay show" id="screen-start">
@@ -66,7 +108,7 @@
       <kbd>&larr;</kbd><kbd>&rarr;</kbd> or <kbd>A</kbd><kbd>D</kbd> steer &middot;
       <kbd>&uarr;</kbd> accelerate &middot;
       <kbd>&darr;</kbd> brake &middot;
-      <kbd>Space</kbd> fire roof cannon &middot;
+      <kbd>Space</kbd> fire cannons &middot;
       <kbd>Shift</kbd> nitro &middot;
       <kbd>P</kbd> pause.
       On touch devices use the on-screen pads.
@@ -117,6 +159,7 @@
       <div><b id="over-dist">0 m</b><span>DISTANCE</span></div>
       <div><b id="over-kills">0</b><span>TAKEDOWNS</span></div>
       <div><b id="over-coins">0</b><span>COINS</span></div>
+      <div><b id="over-gems">0</b><span>GEMS</span></div>
       <div><b id="over-time">0s</b><span>TIME</span></div>
     </div>
     <button class="gbtn" id="btn-again" type="button">PLAY AGAIN</button>
