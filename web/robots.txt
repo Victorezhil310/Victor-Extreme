@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://victorextreme.vercel.app/sitemap.xml

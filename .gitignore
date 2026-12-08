@@ -1,7 +1,35 @@
-Binaries/
-DerivedDataCache/
-Intermediate/
-Saved/
-.vs/
-*.sln
-*.suo
+# Build outputs & tool caches
+build_win/
+build_android/
+releases/
+save_win/
+test_*_tmp/
+tools/_preview/
+docs/win_shots/
+docs/android_shots/
+docs/perf_win64.csv
+*.tga
+
+# Android Gradle & NDK intermediates
+android/.gradle/
+android/build/
+android/app/build/
+android/app/.cxx/
+android/local.properties
+
+# Private signing keys & secrets (NEVER commit)
+*.jks
+*.keystore
+*.p12
+*.pem
+signing.properties
+keystore.properties
+.env*
+!*.env.example
+
+# IDE & OS
+.idea/
+.vscode/
+*.iml
+Thumbs.db
+.DS_Store

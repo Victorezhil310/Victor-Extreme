@@ -1,2 +1,6 @@
 asset_path,source_url,author,license_spdx,commercial_allowed,attribution_required,verified_date
-Content/**,https://www.unrealengine.com/eula/unreal,Epic Games,LicenseRef-Epic-Unreal-Engine-EULA,Subject to the current Unreal Engine EULA,No,2026-12-07
+assets/meshes/*.vxmesh,self-authored (tools/generate_assets.py),VICTOR EXTREME Dev,LicenseRef-Project-Proprietary,Yes,No,2026-12-08
+assets/textures/*.vxtex,self-authored (tools/generate_assets.py),VICTOR EXTREME Dev,LicenseRef-Project-Proprietary,Yes,No,2026-12-08
+assets/branding/app_icon_master.png,self-authored (generated project key art),VICTOR EXTREME Dev,LicenseRef-Project-Proprietary,Yes,No,2026-12-08
+src/**,self-authored C++20 engine and game code,VICTOR EXTREME Dev,LicenseRef-Project-Proprietary,Yes,No,2026-12-08
+android/**,self-authored Android Gradle/Java/XML shell,VICTOR EXTREME Dev,LicenseRef-Project-Proprietary,Yes,No,2026-12-08

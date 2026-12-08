@@ -1,0 +1,24 @@
+{
+  "project": "VICTOR EXTREME",
+  "versionName": "1.0",
+  "versionCode": 1,
+  "packageId": "com.victorextreme.racer",
+  "toolchains": {
+    "cppStandard": "C++20",
+    "androidGradlePlugin": "8.13.2",
+    "gradle": "8.14.7",
+    "androidCompileSdk": 36,
+    "androidTargetSdk": 36,
+    "androidMinSdk": 26,
+    "androidNdk": "28.2.13676358",
+    "cmake": "3.22.1",
+    "jdk": "21.0.11",
+    "msvcToolset": "14.44.35207",
+    "windowsSdk": "10.0.26100.0"
+  },
+  "dependencies": {
+    "thirdPartyRuntimeDependencies": [],
+    "offlineOnly": true,
+    "adsEnabled": false
+  }
+}
