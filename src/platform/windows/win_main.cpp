@@ -42,11 +42,13 @@ public:
         char exeBuf[MAX_PATH]{};
         GetModuleFileNameA(nullptr, exeBuf, MAX_PATH);
         std::filesystem::path exeDir = std::filesystem::path(exeBuf).parent_path();
-        // Locate assets/ folder relative to exe or working dir
+        // Locate assets/ folder relative to working dir or exe (supports running directly from releases/)
         if (std::filesystem::exists("assets")) {
             assetRoot_ = std::filesystem::absolute("assets").string();
         } else if (std::filesystem::exists(exeDir / "assets")) {
             assetRoot_ = (exeDir / "assets").string();
+        } else if (std::filesystem::exists(exeDir.parent_path() / "assets")) {
+            assetRoot_ = (exeDir.parent_path() / "assets").string();
         } else if (std::filesystem::exists(exeDir.parent_path().parent_path() / "assets")) {
             assetRoot_ = (exeDir.parent_path().parent_path() / "assets").string();
         } else {
