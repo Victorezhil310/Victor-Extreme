@@ -38,6 +38,11 @@
 - **Asset Generation (optional, pre-baked in `assets/`)**:
   - Python 3.10+ with `numpy` and `Pillow`
 
+## Quick Launch
+
+- **Windows**: Double-click `LAUNCH_WINDOWS.bat` (or `releases/VictorExtreme-v1.0-win64.exe`).
+- **Android (Phone or AVD Emulator)**: Double-click `LAUNCH_ANDROID.bat` or run `.\tools\launch_android.ps1` (installs and starts `com.victorextreme.racer/.MainActivity`).
+
 ## Setup & Build Instructions
 
 ### 1. Reproducible Full Build (Windows + Android Debug/Release APK + Signed AAB)
